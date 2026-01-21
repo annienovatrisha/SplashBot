@@ -272,8 +272,32 @@ def chat():
     return jsonify({"reply": get_response(user_msg)})
 
 # ---------------- RUN ---------------- #
+from flask import Flask, render_template, request, jsonify
 import os
+import re
 
+app = Flask(__name__)
+
+# Your existing code for SplashBot goes here...
+# ---------------- CONTEXT MEMORY ---------------- #
+LAST_TOPIC = {"topic": None}
+
+# ---------------- UTILITIES ---------------- #
+def clean(text):
+    return re.sub(r"[^a-z0-9\s]", "", text.lower()).strip()
+
+# ---------------- All other functions and routes ---------------- #
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+@app.route("/chat", methods=["POST"])
+def chat():
+    user_msg = request.json.get("message", "")
+    return jsonify({"reply": get_response(user_msg)})
+
+# ---------------- RUN ---------------- #
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))  # Use Render's PORT, default 5000 locally
-    app.run(host="0.0.0.0", port=port, debug=True)
+    port = int(os.environ.get("PORT", 5000))  # Use Render's assigned port
+    app.run(host="0.0.0.0", port=port, debug=True)  # Bind to all interfaces
