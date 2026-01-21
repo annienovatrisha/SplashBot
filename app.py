@@ -299,5 +299,5 @@ def chat():
 
 # ---------------- RUN ---------------- #
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))  # Use Render's assigned port
-    app.run(host="0.0.0.0", port=port, debug=True)  # Bind to all interfaces
+    port = int(os.environ.get("PORT", 5000))  # Render will set PORT automatically
+    app.run(host="0.0.0.0", port=port, debug=True)
